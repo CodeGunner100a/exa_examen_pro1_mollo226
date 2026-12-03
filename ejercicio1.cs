@@ -2,56 +2,81 @@
 //ejercicio 1 - copiar en la clase archivo
 
 
-
-  // EJERCICIO 1: Crear archivo de elementos pares y frecuencias
-        public void ParesFrecuencia(string NArch1,
-                                    ref ArchSec A2, string NArch2,
-                                    ref ArchSec A3, string NArch3)
+   public void UnionPares(string NArch1, ref ArchSec A2,
+                               string NArch2, ref ArchSec A3,
+                               string NArch3)
         {
-            int anterior, actual, frec;
+            int d1 = 0, d2 = 0;
+            bool b1 = false, b2 = false;
+            bool b = true;
 
             Abrir_Leer(NArch1);
-            A2.Abrir_Grabar(NArch2);
+            A2.Abrir_Leer(NArch2);
             A3.Abrir_Grabar(NArch3);
 
-            if (!VerifiFin())
+            while (b)
             {
-                anterior = Leer();
-                frec = 1;
-
-                while (!VerifiFin())
+                if (!b1)
                 {
-                    actual = Leer();
-
-                    if (actual == anterior)
+                    while (!VerifiFin() && !b1)
                     {
-                        frec++;
-                    }
-                    else
-                    {
-                        if (anterior % 2 == 0)
-                        {
-                            A2.Grabar(anterior);
-                            A3.Grabar(frec);
-                        }
+                        d1 = Leer();
 
-                        anterior = actual;
-                        frec = 1;
+                        if (d1 % 2 == 0)
+                            b1 = true;
                     }
                 }
 
-                if (anterior % 2 == 0)
+                if (!b2)
                 {
-                    A2.Grabar(anterior);
-                    A3.Grabar(frec);
+                    while (!A2.VerifiFin() && !b2)
+                    {
+                        d2 = A2.Leer();
+
+                        if (d2 % 2 == 0)
+                            b2 = true;
+                    }
+                }
+
+                if (b1 && b2)
+                {
+                    if (d1 < d2)
+                    {
+                        A3.Grabar(d1);
+                        b1 = false;
+                    }
+                    else
+                    {
+                        A3.Grabar(d2);
+                        b2 = false;
+                    }
+                }
+                else
+                {
+                    if (b1)
+                    {
+                        A3.Grabar(d1);
+                        b1 = false;
+                    }
+                    else
+                    {
+                        if (b2)
+                        {
+                            A3.Grabar(d2);
+                            b2 = false;
+                        }
+                        else
+                            b = false;
+                    }
                 }
             }
 
             Cerrar_Leer();
-            A2.Cerrar_Grabar();
+            A2.Cerrar_Leer();
             A3.Cerrar_Grabar();
         }
 
+  
 
 
 
@@ -59,17 +84,22 @@
 
 
 // llamada del ejercicio1 - copiar en la clase form1.cs
+  openFileDialog1.ShowDialog();
+            string n1 = openFileDialog1.FileName;
 
- openFileDialog1.ShowDialog();
-            string narch1 = openFileDialog1.FileName;
+            openFileDialog2.ShowDialog();
+            string n2 = openFileDialog2.FileName;
 
             saveFileDialog1.ShowDialog();
-            string narch2 = saveFileDialog1.FileName;
+            string n3 = saveFileDialog1.FileName;
 
-            saveFileDialog1.ShowDialog();
-            string narch3 = saveFileDialog1.FileName;
-
-            A1.ParesFrecuencia(narch1, ref A2, narch2,
-                              ref A3, narch3);
+            A1.UnionPares(n1, ref A2, n2, ref A3, n3);
 
 
+
+
+
+
+
+
+ 
