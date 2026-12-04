@@ -3,12 +3,15 @@
 //ejercicio 2 - copiar en la clase archivo
 
 
-   public void IntercambiarPares(string NArch1)
+     //ejercicio 2
+
+        public void IntercambiarImpares(string NArch1)
         {
-            int i, j, x, y;
+            int i, j, x, y, p;
 
             Abrir_Modificar(NArch1);
 
+         
             i = 1;
             j = Tamaño();
 
@@ -16,7 +19,7 @@
             {
                 x = LeerR(i);
 
-                while (i < j && x % 2 != 0)
+                while (i < j && x % 2 == 0)
                 {
                     i++;
                     x = LeerR(i);
@@ -24,7 +27,7 @@
 
                 y = LeerR(j);
 
-                while (i < j && y % 2 != 0)
+                while (i < j && y % 2 == 0)
                 {
                     j--;
                     y = LeerR(j);
@@ -40,10 +43,39 @@
                 }
             }
 
+     
+            for (i = 1; i < Tamaño(); i++)
+            {
+                x = LeerR(i);
+
+                if (x % 2 == 0)
+                {
+                    p = i;
+
+                    for (j = i + 1; j <= Tamaño(); j++)
+                    {
+                        y = LeerR(j);
+
+                        if (y % 2 == 0 && y < x)
+                        {
+                            x = y;
+                            p = j;
+                        }
+                    }
+
+                    if (p != i)
+                    {
+                        y = LeerR(i);
+
+                        GrabarR(i, x);
+                        GrabarR(p, y);
+                    }
+                }
+            }
+
             Cerrar_Modificar();
         }
 
-// si sale rojo abajo borrar lo de abajo
         public void Abrir_Modificar(string NArch1)
         {
             NArch = NArch1;
@@ -62,12 +94,11 @@
 
 
 
-
 // llamada del ejercicio2 - copiar en la clase form1.cs
-         openFileDialog1.ShowDialog();
+           openFileDialog1.ShowDialog();
             string n1 = openFileDialog1.FileName;
 
-            A1.IntercambiarPares(n1);
+            A1.IntercambiarImpares(n1);
 
 
 
