@@ -2,9 +2,7 @@
 //ejercicio 1 - copiar en la clase archivo - repechaje sg
 
 
-      //ejercicio 1
-
-        public void MayorFrecuencia(string NArch1, ref int ele, ref int frec)
+       public void MayorFrecuencia(string NArch1, ref int ele, ref int frec)
         {
             int anterior, actual;
             int mayFrec = 0;
@@ -53,15 +51,12 @@
 
             Cerrar_Leer();
         }
-  
-
-
 
 
 
 
 // llamada del ejercicio1 - copiar en la clase form1.cs
-            openFileDialog1.ShowDialog();
+  openFileDialog1.ShowDialog();
 
             int ele = 0;
             int frec = 0;
