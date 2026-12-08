@@ -2,11 +2,7 @@
 
 //ejercicio 2 - copiar en la clase archivo
 
-
-    //ejercicio 2
-
-       
-        public void IntercambiarPares(string NArch1)
+    public void IntercambiarPares(string NArch1)
         {
             int i, j, x, y;
 
@@ -63,13 +59,11 @@
         }
 
 
-
 // llamada del ejercicio2 - copiar en la clase form1.cs
             openFileDialog1.ShowDialog();
             string n1 = openFileDialog1.FileName;
 
             A1.IntercambiarPares(n1);
-
 
 
 
